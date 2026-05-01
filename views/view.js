@@ -1,19 +1,22 @@
+import { DOM_IDS } from '../constants/domIds.js';
+import { getPrimaryMimeCategory } from '../utils/fileMime.js';
+
 export class View {
     constructor() {
         this.elements = {
-            temperature: document.getElementById('temperature'),
-            temperatureValue: document.getElementById('temp-value'),
-            topKValue: document.getElementById('topk-value'),
-            topK: document.getElementById('topK'),
-            form: document.getElementById('question-form'),
-            questionInput: document.getElementById('question'),
-            output: document.getElementById('output'),
-            button: document.getElementById('ask-button'),
-            year: document.getElementById('year'),
-            fileInput: document.getElementById('file-input'),
-            filePreview: document.getElementById('file-preview'),
-            fileUploadBtn: document.getElementById('file-upload-btn'),
-            fileSelectedName: document.getElementById('file-selected-name'),
+            temperature: document.getElementById(DOM_IDS.temperature),
+            temperatureValue: document.getElementById(DOM_IDS.temperatureValue),
+            topKValue: document.getElementById(DOM_IDS.topKValue),
+            topK: document.getElementById(DOM_IDS.topK),
+            form: document.getElementById(DOM_IDS.form),
+            questionInput: document.getElementById(DOM_IDS.questionInput),
+            output: document.getElementById(DOM_IDS.output),
+            button: document.getElementById(DOM_IDS.button),
+            year: document.getElementById(DOM_IDS.year),
+            fileInput: document.getElementById(DOM_IDS.fileInput),
+            filePreview: document.getElementById(DOM_IDS.filePreview),
+            fileUploadBtn: document.getElementById(DOM_IDS.fileUploadBtn),
+            fileSelectedName: document.getElementById(DOM_IDS.fileSelectedName),
         };
     }
 
@@ -91,7 +94,7 @@ export class View {
         this.elements.fileSelectedName.textContent = `✓ ${file.name}`;
         this.elements.fileSelectedName.classList.add('selected');
 
-        const fileType = file.type.split('/')[0];
+        const fileType = getPrimaryMimeCategory(file.type);
         const fileInfo = document.createElement('div');
         fileInfo.className = 'file-info';
 

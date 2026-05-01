@@ -1,3 +1,5 @@
+import { UI_MESSAGES } from '../constants/messages.js';
+
 export class FormController {
     constructor(aiService, translationService, view) {
         this.aiService = aiService;
@@ -55,7 +57,7 @@ export class FormController {
         // Change button to stop mode
         this.toggleButton(true);
 
-        this.view.setOutput('Processing your question...');
+        this.view.setOutput(UI_MESSAGES.PROCESSING);
 
         try {
             const aiResponseChunks = await this.aiService.createSession(
@@ -79,7 +81,7 @@ export class FormController {
 
             // Translate the full response to Portuguese
             if (fullResponse && !this.aiService.isAborted()) {
-                this.view.setOutput('Traduzindo resposta...');
+                this.view.setOutput(UI_MESSAGES.TRANSLATING);
                 const translatedResponse = await this.translationService.translateToPortuguese(fullResponse);
                 this.view.setOutput(translatedResponse);
             }

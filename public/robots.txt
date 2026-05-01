@@ -1,0 +1,3 @@
+# Demo estática local; sem indexação necessária.
+User-agent: *
+Disallow:

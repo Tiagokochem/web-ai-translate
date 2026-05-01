@@ -1,9 +1,11 @@
 {
   "name": "webai-intro",
   "version": "0.0.1",
+  "type": "module",
   "main": "index.js",
   "scripts": {
-    "start": "npx http-server ."
+    "start": "npx http-server .",
+    "test": "node --test"
   },
   "keywords": [],
   "author": "",
